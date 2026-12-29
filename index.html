@@ -7,16 +7,20 @@
   <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#10b981">
 <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <style>
     :root {
-      --bg: #0b120e;
-      --surface: #131f18;
-      --surface-elev: #1a2a21;
-      --border: #253b2e;
-      --text: #e8f3ec;
+      --bg: #0b1114;
+      --surface: #131c21;
+      --surface-elev: #1a262d;
+      --border: #1e2a31;
+      --border-strong: #2a3b45;
+      --text: #eef6f1;
       --text-muted: #8ea898;
 
-      /* Distinct Stage Colors */
+      /* Stage Colors */
       --seed: #84cc16;
       --seed-dim: rgba(132, 204, 22, 0.16);
       --seed-text: #1a2e05;
@@ -42,18 +46,13 @@
       --clone-text: #083344;
 
       --water: #38bdf8;
-      --water-dim: rgba(56, 189, 248, 0.15);
+      --water-dim: rgba(56, 189, 248, 0.16);
       --danger: #f87171;
-      --danger-dim: rgba(248, 113, 113, 0.15);
-
+      --danger-dim: rgba(248, 113, 113, 0.16);
       --radius: 16px;
-      --radius-sm: 11px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -65,25 +64,11 @@
       line-height: 1.45;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: auto;
     }
 
-    body.modal-open {
-      overflow: hidden;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
-    }
+    body.modal-open { overflow: hidden; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; padding: 0; }
 
     .svg-icon { width: 18px; height: 18px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
     .svg-sm { width: 15px; height: 15px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
@@ -101,7 +86,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 18, 14, 0.94);
+      background: rgba(11, 17, 20, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -112,8 +97,84 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    /* Sticky Top Category Menu */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      padding: 2px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .top-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .nav-icon {
+      color: var(--nav-color, var(--text-muted));
+      opacity: 0.8;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-icon .svg-icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .nav-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--nav-color, #fff);
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn.active {
+      background: var(--nav-dim, var(--surface-elev));
+      border-color: var(--nav-color, var(--veg));
+      color: #fff;
+      box-shadow: inset 0 -2px 0 var(--nav-color, var(--veg));
+    }
+
+    .nav-btn.active .nav-icon {
+      opacity: 1;
+    }
+
+    .nav-btn.active .nav-badge {
+      background: var(--nav-color, var(--veg));
+      border-color: transparent;
+      color: var(--nav-text-on, #022c22);
     }
 
     .brand-btn {
@@ -122,7 +183,7 @@
       gap: 8px;
       min-width: 0;
       text-align: left;
-      padding: 4px 6px 4px 0;
+      padding: 3px 6px 3px 0;
       border-radius: 10px;
     }
 
@@ -136,7 +197,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
     }
 
     .brand-title {
@@ -146,13 +207,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 190px;
+      max-width: 180px;
     }
 
-    .brand-edit-icon {
-      color: var(--text-muted);
-      opacity: 0.75;
-    }
+    .brand-edit-icon { color: var(--text-muted); opacity: 0.8; }
 
     .header-actions {
       display: flex;
@@ -161,17 +219,32 @@
       flex-shrink: 0;
     }
 
-    .btn-header-add {
+    .btn-header-save {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 7px 12px;
+      gap: 6px;
+      padding: 7px 11px;
       border-radius: 11px;
-      background: var(--seed);
-      color: var(--seed-text);
-      font-size: 13px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 12px;
       font-weight: 800;
-      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--veg);
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.75);
+      flex-shrink: 0;
+    }
+
+    .save-dot.unsaved {
+      background: var(--dry);
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.75);
     }
 
     .btn-icon {
@@ -179,128 +252,57 @@
       height: 36px;
       border-radius: 11px;
       background: var(--surface-elev);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* 6-Stage Color-Coded Count Strip */
-    .count-strip {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
-    }
-
-    .count-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--pill-color, var(--border));
-      border-radius: 10px;
-      padding: 5px 2px;
-      text-align: center;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .count-pill.active {
-      background: var(--pill-dim, var(--surface-elev));
-      border-color: var(--pill-color, var(--veg));
-    }
-
-    .count-num {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--pill-color, #fff);
-      line-height: 1.1;
-    }
-
-    .count-lbl {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      margin-top: 2px;
-    }
-
-    .count-pill.active .count-lbl {
-      color: #fff;
-    }
-
     /* Main Content */
     .main {
       flex: 1;
-      padding: 14px 14px 140px;
+      padding: 14px 14px 96px;
     }
 
-    /* Section Header & Add Button */
     .section-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .section-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: #fff;
-      margin: 0;
+    .section-title-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .section-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0;
     }
 
-    .section-sub {
+    .stage-count-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
       font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
+      font-weight: 800;
     }
 
     .btn-stage-add {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
+      gap: 5px;
+      padding: 8px 14px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
-    }
-
-    /* Filter Pills */
-    .filter-row {
-      display: flex;
-      gap: 7px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .filter-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .filter-pill.active {
-      background: var(--filter-dim, var(--veg-dim));
-      border-color: var(--filter-color, var(--veg));
-      color: var(--filter-color, var(--veg));
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     /* Plant Cards */
@@ -352,16 +354,14 @@
       height: 32px;
       border-radius: 9px;
       background: var(--surface-elev);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    .btn-mini.danger {
-      color: var(--danger);
-    }
+    .btn-mini.danger { color: var(--danger); }
 
     .badge-row {
       display: flex;
@@ -379,7 +379,7 @@
       font-size: 11px;
       font-weight: 700;
       background: var(--surface-elev);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text);
     }
 
@@ -394,10 +394,19 @@
     .card-notes {
       font-size: 12px;
       color: var(--text-muted);
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.24);
       border-radius: 10px;
       padding: 8px 10px;
+      white-space: pre-wrap;
     }
+
+    .card-action-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .card-action-row > button { flex: 1; }
 
     .btn-transition {
       display: inline-flex;
@@ -407,16 +416,16 @@
       padding: 9px 12px;
       border-radius: 11px;
       background: var(--trans-dim, var(--surface-elev));
-      border: 1px solid var(--trans-color, var(--border));
+      border: 1px solid var(--trans-color, var(--border-strong));
       color: var(--trans-color, #fff);
       font-size: 12px;
       font-weight: 800;
       width: 100%;
     }
 
-    /* Integrated Water / Burp Log Box */
-    .log-box {
-      background: rgba(0, 0, 0, 0.22);
+    /* Integrated Log & Photo Drawers */
+    .drawer-box {
+      background: rgba(0, 0, 0, 0.24);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 12px;
       padding: 10px;
@@ -425,7 +434,7 @@
       gap: 8px;
     }
 
-    .log-top {
+    .drawer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -433,20 +442,10 @@
       flex-wrap: wrap;
     }
 
-    .log-last {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .log-last { font-size: 12px; color: var(--text-muted); }
+    .log-last strong { color: var(--text); }
 
-    .log-last strong {
-      color: var(--text);
-    }
-
-    .log-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .drawer-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn-water {
       display: inline-flex;
@@ -474,22 +473,24 @@
       font-weight: 800;
     }
 
-    .btn-custom-log {
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 6px 10px;
       border-radius: 9px;
       background: var(--surface-elev);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       font-size: 12px;
       font-weight: 700;
     }
 
-    .log-toggle {
+    .drawer-toggle {
       font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
-      padding: 4px 6px;
-      border-radius: 7px;
+      padding: 3px 4px;
       align-self: flex-start;
     }
 
@@ -512,21 +513,12 @@
       border-radius: 8px;
     }
 
-    .log-row-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .log-row-note {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .log-row-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .log-row-note { font-size: 11px; color: var(--text-muted); }
 
     .btn-log-del {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 6px;
       color: var(--danger);
       display: inline-flex;
@@ -535,107 +527,83 @@
       flex-shrink: 0;
     }
 
+    /* Photo Grid */
+    .photo-grid {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 9px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .photo-thumb-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+
+    .photo-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-wk-badge {
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(11, 17, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .photo-wk-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .photo-date-lbl { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     .empty-state {
       background: var(--surface);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
-      padding: 28px 16px;
+      padding: 32px 16px;
       text-align: center;
     }
 
-    .empty-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .empty-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .empty-title { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .empty-sub { font-size: 13px; color: var(--text-muted); }
 
     /* Floating Action Button */
     .fab {
       position: fixed;
       right: 18px;
-      bottom: 82px;
+      bottom: 22px;
       z-index: 45;
       width: 54px;
       height: 54px;
       border-radius: 17px;
-      background: var(--seed);
-      color: var(--seed-text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      transition: background 0.15s, color 0.15s;
-    }
-
-    /* Fixed Color-Coded Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: rgba(11, 18, 14, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
-    }
-
-    .bottom-nav-inner {
-      max-width: 680px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 4px;
-    }
-
-    .nav-btn {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 7px 2px 6px;
-      border-radius: 11px;
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 700;
-      overflow: hidden;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .nav-btn .nav-icon {
-      color: var(--nav-color, var(--text-muted));
-      opacity: 0.72;
-      transition: opacity 0.15s, transform 0.15s;
-    }
-
-    .nav-btn.active {
-      background: var(--nav-dim, var(--surface-elev));
-      color: var(--nav-color, #fff);
-    }
-
-    .nav-btn.active::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 16%;
-      right: 16%;
-      height: 3px;
-      border-radius: 0 0 4px 4px;
-      background: var(--nav-color, var(--veg));
-    }
-
-    .nav-btn.active .nav-icon {
-      opacity: 1;
-      transform: scale(1.06);
     }
 
     /* Modal */
@@ -643,16 +611,14 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-dialog {
       width: 100%;
@@ -661,10 +627,10 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .modal-head {
@@ -675,84 +641,163 @@
       margin-bottom: 14px;
     }
 
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: #fff;
-      margin: 0;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
+    .modal-title { font-size: 17px; font-weight: 800; color: #fff; margin: 0; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
 
     .form-input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 11px;
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: #fff;
       outline: none;
     }
 
-    .form-input:focus {
-      border-color: var(--veg);
-    }
+    .form-input:focus { border-color: var(--veg); }
 
-    .preset-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 7px;
-    }
+    .preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 
     .preset-chip {
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--surface-elev);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       font-size: 11px;
       font-weight: 700;
     }
 
-    .preset-chip:active {
-      border-color: var(--veg);
-      color: var(--veg);
+    .stage-option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
+
+    .stage-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .stage-opt-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--opt-color, var(--veg)); flex-shrink: 0; }
+
+    .stage-opt-btn.selected {
+      background: var(--opt-dim, var(--veg-dim));
+      border-color: var(--opt-color, var(--veg));
+      color: #fff;
+    }
+
+    .keep-copy-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .keep-copy-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--veg);
+      flex-shrink: 0;
+    }
+
+    .keep-copy-title { font-size: 13px; font-weight: 800; color: #fff; }
+    .keep-copy-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+
+    .upload-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 12px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      text-align: center;
+      cursor: pointer;
+      min-height: 110px;
+    }
+
+    .upload-preview { max-width: 100%; max-height: 190px; border-radius: 10px; object-fit: contain; display: none; }
+
+    .age-preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--surface-elev);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .save-card {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .save-card.primary { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.07); }
+    .save-card-title { font-size: 13px; font-weight: 800; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .save-card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+    .save-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .modal-info-box {
       font-size: 12px;
       color: var(--text-muted);
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 12px;
       line-height: 1.45;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      margin-top: 16px;
-    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
 
     .btn-cancel {
       padding: 10px 14px;
       border-radius: 11px;
       background: var(--surface-elev);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text);
       font-size: 13px;
       font-weight: 700;
@@ -767,11 +812,43 @@
       font-weight: 800;
     }
 
+    .btn-danger-solid {
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .confirm-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 6px 2px 4px;
+    }
+
+    .confirm-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--danger-dim);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 84px;
+      bottom: 24px;
       transform: translateX(-50%) translateY(20px);
       z-index: 10000;
       background: #10b981;
@@ -787,10 +864,7 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -804,14 +878,15 @@
           <span class="brand-edit-icon" id="brandEditIcon"></span>
         </button>
         <div class="header-actions">
-          <button type="button" class="btn-header-add" data-action="add-current" id="headerAddBtn">
-            <span id="headerPlusIcon"></span>
-            <span>Add</span>
+          <button type="button" class="btn-header-save" data-action="open-save-modal" id="headerSaveBtn" title="Save &amp; Load Journal">
+            <span class="save-dot" id="saveStatusDot"></span>
+            <span id="saveStatusText">Saved</span>
           </button>
           <button type="button" class="btn-icon" data-action="open-settings" aria-label="Settings" id="settingsBtn"></button>
         </div>
       </div>
-      <div class="count-strip" id="countStrip"></div>
+      <!-- Sticky 6-Tab Color-Coded Top Category Menu -->
+      <nav class="top-nav" id="topNav" aria-label="Plant Stages"></nav>
     </header>
 
     <!-- Main View -->
@@ -821,11 +896,6 @@
 
     <!-- Floating Action Button -->
     <button type="button" class="fab" data-action="add-current" aria-label="Add Plant" id="fabBtn"></button>
-
-    <!-- Fixed Bottom Navigation -->
-    <nav class="bottom-nav" aria-label="Plant Stages">
-      <div class="bottom-nav-inner" id="bottomNav"></div>
-    </nav>
   </div>
 
   <!-- Reusable Modal -->
@@ -841,6 +911,9 @@
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
+
+  <!-- Embedded Journal Data (populated automatically when saving an updated HTML file) -->
+  <script id="embedded-journal-data" type="application/json">{}</script>
 
   <script>
     (function () {
@@ -865,54 +938,200 @@
         flower: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 0 1 3 3c0 1.5-1 2.5-3 4-2-1.5-3-2.5-3-4a3 3 0 0 1 3-3Z"/><path d="M12 22a3 3 0 0 1-3-3c0-1.5 1-2.5 3-4 2 1.5 3 2.5 3 4a3 3 0 0 1-3 3Z"/><path d="M2 12a3 3 0 0 1 3-3c1.5 0 2.5 1 4 3-1.5 2-2.5 3-4 3a3 3 0 0 1-3-3Z"/><path d="M22 12a3 3 0 0 1-3 3c-1.5 0-2.5-1-4-3 1.5-2 2.5-3 4-3a3 3 0 0 1 3 3Z"/></svg>',
         dry: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"/></svg>',
         mom: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15a7 7 0 1 0-7-7c0 3.87 3.13 7 7 7Z"/><path d="M8 22h8"/></svg>',
-        clone: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>'
+        clone: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>',
+        camera: '<svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+        save: '<svg class="svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
+        warning: '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
       };
 
-      var SOIL_PRESETS = [
-        'FoxFarm Ocean Forest',
-        'Happy Frog',
-        'Pro-Mix HP',
-        'Coco Coir / Perlite',
-        'Living Soil',
-        'Rockwool Cube'
-      ];
+      var SOIL_PRESETS = ['Coco', 'HP Promix', 'Fox Farm'];
 
       var STAGES = [
-        { key: 'seedlings', short: 'Seed', label: 'Seedlings', addLabel: 'Add Seedling', icon: 'seed', color: 'var(--seed)', dim: 'var(--seed-dim)', textOn: 'var(--seed-text)' },
-        { key: 'vegging', short: 'Veg', label: 'Vegging', addLabel: 'Add Veg Plant', icon: 'veg', color: 'var(--veg)', dim: 'var(--veg-dim)', textOn: 'var(--veg-text)' },
-        { key: 'flower', short: 'Flower', label: 'Flowering', addLabel: 'Add Flower Plant', icon: 'flower', color: 'var(--flower)', dim: 'var(--flower-dim)', textOn: 'var(--flower-text)' },
-        { key: 'dryCure', short: 'Dry/Cure', label: 'Drying & Curing', addLabel: 'Add Dry/Cure', icon: 'dry', color: 'var(--dry)', dim: 'var(--dry-dim)', textOn: 'var(--dry-text)' },
-        { key: 'mothers', short: 'Moms', label: 'Mother Plants', addLabel: 'Add Mother Plant', icon: 'mom', color: 'var(--mom)', dim: 'var(--mom-dim)', textOn: 'var(--mom-text)' },
-        { key: 'clones', short: 'Clones', label: 'Clones', addLabel: 'Add Clone', icon: 'clone', color: 'var(--clone)', dim: 'var(--clone-dim)', textOn: 'var(--clone-text)' }
+        { key: 'seedlings', short: 'Seed', label: 'Seedlings', addLabel: 'Add Seedling', icon: 'seed', color: 'var(--seed)', dim: 'var(--seed-dim)', textOn: 'var(--seed-text)', pillCls: 'pill-seed' },
+        { key: 'vegging', short: 'Veg', label: 'Vegging', addLabel: 'Add Veg Plant', icon: 'veg', color: 'var(--veg)', dim: 'var(--veg-dim)', textOn: 'var(--veg-text)', pillCls: 'pill-veg' },
+        { key: 'flower', short: 'Flower', label: 'Flower', addLabel: 'Add Flower', icon: 'flower', color: 'var(--flower)', dim: 'var(--flower-dim)', textOn: 'var(--flower-text)', pillCls: 'pill-flower' },
+        { key: 'dryCure', short: 'Dry/Cure', label: 'Dry / Cure', addLabel: 'Add Dry/Cure', icon: 'dry', color: 'var(--dry)', dim: 'var(--dry-dim)', textOn: 'var(--dry-text)', pillCls: 'pill-dry' },
+        { key: 'mothers', short: 'Moms', label: 'Mothers', addLabel: 'Add Mother', icon: 'mom', color: 'var(--mom)', dim: 'var(--mom-dim)', textOn: 'var(--mom-text)', pillCls: 'pill-mom' },
+        { key: 'clones', short: 'Clones', label: 'Clones', addLabel: 'Add Clone', icon: 'clone', color: 'var(--clone)', dim: 'var(--clone-dim)', textOn: 'var(--clone-text)', pillCls: 'pill-clone' }
       ];
 
       // =====================================================================
-      // SAFE STORAGE WRAPPER (localStorage + in-memory fallback)
+      // SAFE STORAGE (localStorage + embedded HTML data + memory fallback)
       // =====================================================================
-      var STORAGE_KEY = 'grow_journal_state_v5';
+      var STORAGE_KEY = 'grow_journal_state_v2';
       var memoryFallback = null;
+      var storageAvailable = true;
+      var lastSaveFailed = false;
 
       function readStorage() {
         try {
           var raw = window.localStorage.getItem(STORAGE_KEY);
           if (raw) return JSON.parse(raw);
         } catch (e) {
-          // Restricted iframe fallback
+          storageAvailable = false;
         }
         return memoryFallback;
+      }
+
+      function readEmbeddedData() {
+        try {
+          var el = document.getElementById('embedded-journal-data');
+          if (!el) return null;
+          var txt = (el.textContent || '').trim();
+          if (!txt || txt === '{}') return null;
+          var parsed = JSON.parse(txt);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) return parsed;
+        } catch (e) {}
+        return null;
       }
 
       function writeStorage(obj) {
         memoryFallback = obj;
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+          storageAvailable = true;
+          lastSaveFailed = false;
+          return true;
         } catch (e) {
-          // Ignore storage quota or sandbox errors
+          storageAvailable = false;
+          lastSaveFailed = true;
+          return false;
         }
       }
 
       // =====================================================================
-      // HELPERS: DATES & ESCAPING
+      // INDEXEDDB PHOTO STORAGE (GrowJournalPhotosDB) + MEMORY FALLBACK
+      // =====================================================================
+      var PHOTO_DB_NAME = 'GrowJournalPhotosDB';
+      var PHOTO_STORE = 'photos';
+      var photoCache = {};
+      var photoDbPromise = null;
+
+      function openPhotoDB() {
+        if (photoDbPromise) return photoDbPromise;
+        photoDbPromise = new Promise(function (resolve) {
+          try {
+            if (!window.indexedDB) { resolve(null); return; }
+            var req = window.indexedDB.open(PHOTO_DB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+              var db = e.target.result;
+              if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+                db.createObjectStore(PHOTO_STORE);
+              }
+            };
+            req.onsuccess = function (e) { resolve(e.target.result); };
+            req.onerror = function () { resolve(null); };
+          } catch (err) {
+            resolve(null);
+          }
+        });
+        return photoDbPromise;
+      }
+
+      function savePhotoData(photoId, dataUrl) {
+        photoCache[photoId] = dataUrl;
+        return openPhotoDB().then(function (db) {
+          if (!db) return;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction(PHOTO_STORE, 'readwrite');
+              tx.objectStore(PHOTO_STORE).put(dataUrl, photoId);
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { resolve(); };
+            } catch (e) { resolve(); }
+          });
+        });
+      }
+
+      function getPhotoData(photoId) {
+        if (photoCache[photoId]) return Promise.resolve(photoCache[photoId]);
+        return openPhotoDB().then(function (db) {
+          if (!db) return null;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction(PHOTO_STORE, 'readonly');
+              var req = tx.objectStore(PHOTO_STORE).get(photoId);
+              req.onsuccess = function () {
+                if (req.result) photoCache[photoId] = req.result;
+                resolve(req.result || null);
+              };
+              req.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        });
+      }
+
+      function deletePhotoData(photoId) {
+        delete photoCache[photoId];
+        return openPhotoDB().then(function (db) {
+          if (!db) return;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction(PHOTO_STORE, 'readwrite');
+              tx.objectStore(PHOTO_STORE).delete(photoId);
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { resolve(); };
+            } catch (e) { resolve(); }
+          });
+        });
+      }
+
+      function getAllPhotosMap() {
+        var result = Object.assign({}, photoCache);
+        return openPhotoDB().then(function (db) {
+          if (!db) return result;
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction(PHOTO_STORE, 'readonly');
+              var req = tx.objectStore(PHOTO_STORE).openCursor();
+              req.onsuccess = function (e) {
+                var cursor = e.target.result;
+                if (cursor) {
+                  result[cursor.key] = cursor.value;
+                  cursor.continue();
+                } else {
+                  resolve(result);
+                }
+              };
+              req.onerror = function () { resolve(result); };
+            } catch (e) { resolve(result); }
+          });
+        });
+      }
+
+      function compressImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onerror = function () { reject(new Error('Read failed')); };
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onerror = function () { reject(new Error('Invalid image')); };
+            img.onload = function () {
+              var maxDim = 900;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              try {
+                resolve(canvas.toDataURL('image/jpeg', 0.78));
+              } catch (err) {
+                resolve(ev.target.result);
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // =====================================================================
+      // DATE & UTILITY HELPERS
       // =====================================================================
       function esc(str) {
         return String(str === null || str === undefined ? '' : str)
@@ -929,24 +1148,28 @@
 
       function todayYmd() {
         var d = new Date();
-        var m = String(d.getMonth() + 1).padStart(2, '0');
-        var day = String(d.getDate()).padStart(2, '0');
-        return d.getFullYear() + '-' + m + '-' + day;
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
 
       function offsetYmd(daysDelta) {
         var d = new Date();
         d.setDate(d.getDate() + daysDelta);
-        var m = String(d.getMonth() + 1).padStart(2, '0');
-        var day = String(d.getDate()).padStart(2, '0');
-        return d.getFullYear() + '-' + m + '-' + day;
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function addDaysToYmd(ymd, days) {
+        var p = String(ymd || todayYmd()).split('-');
+        if (p.length !== 3) return offsetYmd(days);
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+        d.setDate(d.getDate() + days);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
 
       function daysSince(ymd) {
         if (!ymd) return 0;
-        var parts = String(ymd).split('-');
-        if (parts.length !== 3) return 0;
-        var start = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        var p = String(ymd).split('-');
+        if (p.length !== 3) return 0;
+        var start = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
         var now = new Date();
         var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         return Math.max(0, Math.round((today - start) / 86400000));
@@ -954,24 +1177,34 @@
 
       function daysUntil(ymd) {
         if (!ymd) return null;
-        var parts = String(ymd).split('-');
-        if (parts.length !== 3) return null;
-        var target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        var p = String(ymd).split('-');
+        if (p.length !== 3) return null;
+        var target = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
         var now = new Date();
         var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         return Math.round((target - today) / 86400000);
       }
 
+      function calcPhotoAge(startYmd, photoYmd) {
+        var s = String(startYmd || todayYmd()).split('-');
+        var t = String(photoYmd || todayYmd()).split('-');
+        if (s.length !== 3 || t.length !== 3) return { week: 1, day: 1 };
+        var d1 = new Date(Number(s[0]), Number(s[1]) - 1, Number(s[2]));
+        var d2 = new Date(Number(t[0]), Number(t[1]) - 1, Number(t[2]));
+        var diff = Math.max(0, Math.round((d2 - d1) / 86400000));
+        return { week: Math.floor(diff / 7) + 1, day: diff + 1 };
+      }
+
       function formatDateShort(ymd) {
         if (!ymd) return '—';
-        var parts = String(ymd).split('-');
-        if (parts.length !== 3) return ymd;
-        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        var p = String(ymd).split('-');
+        if (p.length !== 3) return ymd;
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
         return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
       }
 
       function formatTs(iso) {
-        if (!iso) return 'Not watered yet';
+        if (!iso) return 'Not logged yet';
         var d = new Date(iso);
         if (isNaN(d.getTime())) return '—';
         return d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -983,92 +1216,40 @@
         return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
       }
 
+      function getStageMeta(key) {
+        for (var i = 0; i < STAGES.length; i++) {
+          if (STAGES[i].key === key) return STAGES[i];
+        }
+        return STAGES[0];
+      }
+
       // =====================================================================
-      // DEFAULT DEMO DATA & STATE NORMALIZATION
+      // DEMO DATA & STATE INITIALIZATION
       // =====================================================================
       function createDemoData() {
-        var twoHrsAgo = new Date(Date.now() - 7200000).toISOString();
         var oneDayAgo = new Date(Date.now() - 86400000).toISOString();
+        var twoHrsAgo = new Date(Date.now() - 7200000).toISOString();
         return {
           journalName: 'Grow Journal',
+          savedAt: 0,
+          hasUserSaved: false,
           seedlings: [
-            {
-              id: 'seed-1',
-              name: 'Blue Dream #1',
-              date: offsetYmd(-6),
-              soil: 'Happy Frog',
-              notes: 'Strong cotyledons, light misting.',
-              logs: [{ id: 'w-1', ts: oneDayAgo, note: 'Light mist pH 6.3' }]
-            }
+            { id: 'seed-1', name: 'Blue Dream #1', date: offsetYmd(-6), soil: 'Fox Farm', notes: 'Strong cotyledons, light misting.', logs: [{ id: 'w-1', ts: oneDayAgo, note: 'Light mist pH 6.3' }], photos: [] }
           ],
           vegging: [
-            {
-              id: 'veg-1',
-              name: 'Northern Lights',
-              date: offsetYmd(-21),
-              soil: 'FoxFarm Ocean Forest',
-              notes: 'Topped at 5th node, 5-gal fabric pot.',
-              logs: [{ id: 'w-2', ts: oneDayAgo, note: '1L water + CalMag' }]
-            }
+            { id: 'veg-1', name: 'Northern Lights', date: offsetYmd(-21), soil: 'Fox Farm', notes: 'Topped at 5th node, 5-gal fabric pot.', logs: [{ id: 'w-2', ts: oneDayAgo, note: '1L water + CalMag' }], photos: [] }
           ],
           flower: [
-            {
-              id: 'flw-1',
-              name: 'Gorilla Glue #4',
-              date: offsetYmd(-38),
-              estHarvestDate: offsetYmd(24),
-              soil: 'Living Soil',
-              notes: 'Frosty trichomes building, 12/12 schedule.',
-              logs: [{ id: 'w-3', ts: oneDayAgo, note: 'Bloom tea top-dress' }]
-            }
+            { id: 'flw-1', name: 'Gorilla Glue #4', date: offsetYmd(-38), flowerWeeks: 9, soil: 'HP Promix', notes: 'Frosty trichomes building, 12/12 schedule.', logs: [{ id: 'w-3', ts: oneDayAgo, note: 'Bloom feed pH 6.4' }], photos: [] }
           ],
           dryCure: [
-            {
-              id: 'dc-1',
-              name: 'Sour Diesel Harvest',
-              status: 'drying',
-              date: offsetYmd(-5),
-              envNotes: '60°F / 60% RH — slow hang dry',
-              logs: [{ id: 'b-1', ts: oneDayAgo, note: 'Checked stems, still bendy' }]
-            },
-            {
-              id: 'dc-2',
-              name: 'OG Kush Jar #1',
-              status: 'curing',
-              date: offsetYmd(-14),
-              envNotes: '62% RH Boveda pack in glass jar',
-              logs: [{ id: 'b-2', ts: twoHrsAgo, note: '15 min burp, citrus aroma' }]
-            }
+            { id: 'dc-1', name: 'Sour Diesel Harvest', date: offsetYmd(-5), soil: 'Fox Farm', notes: '60°F / 60% RH — slow hang dry.', logs: [{ id: 'b-1', ts: twoHrsAgo, note: 'Checked stems, still bendy' }], photos: [] }
           ],
           mothers: [
-            {
-              id: 'mom-1',
-              name: 'Gelato #33 Mom',
-              date: offsetYmd(-145),
-              soil: 'Pro-Mix HP',
-              notes: '18/6 light cycle, great clone donor.',
-              logs: [{ id: 'w-4', ts: oneDayAgo, note: '2L plain pH 6.2' }]
-            }
+            { id: 'mom-1', name: 'Gelato #33 Mom', date: offsetYmd(-145), soil: 'HP Promix', notes: '18/6 light cycle, healthy clone donor.', logs: [{ id: 'w-4', ts: oneDayAgo, note: '2L plain pH 6.2' }], photos: [] }
           ],
           clones: [
-            {
-              id: 'cln-1',
-              name: 'Gelato #33 Cut A',
-              date: offsetYmd(-7),
-              status: 'dome',
-              soil: 'Rockwool Cube',
-              notes: 'Dome vents half open.',
-              logs: [{ id: 'w-5', ts: twoHrsAgo, note: 'Misted dome lid' }]
-            },
-            {
-              id: 'cln-2',
-              name: 'Gelato #33 Cut B',
-              date: offsetYmd(-15),
-              status: 'rooted',
-              soil: 'Coco Coir / Perlite',
-              notes: 'White roots out of cube, transplanted to solo cup.',
-              logs: [{ id: 'w-6', ts: oneDayAgo, note: 'Light veg feed' }]
-            }
+            { id: 'cln-1', name: 'Gelato #33 Cut A', date: offsetYmd(-7), cloneStatus: 'Dome', soil: 'Coco', notes: 'Dome vents half open.', logs: [{ id: 'w-5', ts: twoHrsAgo, note: 'Misted dome lid' }], photos: [] }
           ]
         };
       }
@@ -1076,6 +1257,8 @@
       function normalizeState(obj) {
         var base = {
           journalName: 'Grow Journal',
+          savedAt: 0,
+          hasUserSaved: false,
           seedlings: [],
           vegging: [],
           flower: [],
@@ -1084,28 +1267,65 @@
           clones: []
         };
         if (!obj || typeof obj !== 'object') return base;
-        if (typeof obj.journalName === 'string' && obj.journalName.trim()) {
-          base.journalName = obj.journalName.trim();
-        }
+        if (typeof obj.journalName === 'string' && obj.journalName.trim()) base.journalName = obj.journalName.trim();
+        if (typeof obj.savedAt === 'number' && !isNaN(obj.savedAt)) base.savedAt = obj.savedAt;
+        if (obj.hasUserSaved) base.hasUserSaved = true;
         ['seedlings', 'vegging', 'flower', 'dryCure', 'mothers', 'clones'].forEach(function (k) {
           if (Array.isArray(obj[k])) base[k] = obj[k];
         });
         return base;
       }
 
-      var saved = readStorage();
-      var state = saved ? normalizeState(saved) : createDemoData();
-      if (!saved) writeStorage(state);
+      function resolveInitialState() {
+        var localRaw = readStorage();
+        var embeddedRaw = readEmbeddedData();
 
+        var embeddedPhotos = (embeddedRaw && (embeddedRaw.photos || embeddedRaw.photosData)) || null;
+        if (embeddedPhotos && typeof embeddedPhotos === 'object') {
+          Object.keys(embeddedPhotos).forEach(function (pid) {
+            savePhotoData(pid, embeddedPhotos[pid]);
+          });
+        }
+
+        var localState = localRaw ? normalizeState(localRaw) : null;
+        var embeddedState = embeddedRaw ? normalizeState(embeddedRaw) : null;
+
+        if (localState && embeddedState) {
+          return (embeddedState.savedAt || 0) > (localState.savedAt || 0) ? embeddedState : localState;
+        }
+        if (embeddedState) return embeddedState;
+        if (localState) return localState;
+        return createDemoData();
+      }
+
+      var state = resolveInitialState();
       var activeTab = 'seedlings';
-      var dryFilter = 'all';
-      var cloneFilter = 'all';
       var expandedLogs = {};
+      var expandedPhotos = {};
+      var pendingPhotoDataUrl = null;
       var currentFormHandler = null;
+      var currentConfirmHandler = null;
       var toastTimer = null;
 
+      function updateSaveIndicator() {
+        var dot = document.getElementById('saveStatusDot');
+        var txt = document.getElementById('saveStatusText');
+        if (!dot || !txt) return;
+        if (lastSaveFailed || !storageAvailable) {
+          dot.classList.add('unsaved');
+          txt.textContent = 'Save';
+        } else {
+          dot.classList.remove('unsaved');
+          txt.textContent = 'Saved';
+        }
+      }
+
       function saveState() {
-        writeStorage(state);
+        state.savedAt = Date.now();
+        state.hasUserSaved = true;
+        var ok = writeStorage(state);
+        updateSaveIndicator();
+        return ok;
       }
 
       function showToast(msg) {
@@ -1114,17 +1334,11 @@
         el.textContent = msg;
         el.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.remove('show');
-        }, 2200);
-      }
-
-      function getStageMeta(key) {
-        return STAGES.find(function (s) { return s.key === key; }) || STAGES[0];
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
       }
 
       // =====================================================================
-      // MODAL MANAGEMENT
+      // MODAL HELPERS
       // =====================================================================
       function openModal(title, bodyHtml, onSubmit) {
         var backdrop = document.getElementById('modalBackdrop');
@@ -1143,6 +1357,20 @@
         if (backdrop) backdrop.classList.remove('open');
         document.body.classList.remove('modal-open');
         currentFormHandler = null;
+        currentConfirmHandler = null;
+      }
+
+      function openConfirmModal(title, description, confirmLabel, onConfirm) {
+        var html = '<div class="confirm-wrap">' +
+          '<div class="confirm-icon-circle">' + ICONS.warning + '</div>' +
+          '<p class="confirm-desc">' + esc(description) + '</p>' +
+        '</div>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn-cancel" data-action="close-modal">Cancel</button>' +
+          '<button type="button" class="btn-danger-solid" data-action="confirm-yes">' + esc(confirmLabel || 'Delete') + '</button>' +
+        '</div>';
+        openModal(title, html, null);
+        currentConfirmHandler = typeof onConfirm === 'function' ? onConfirm : null;
       }
 
       function formFooter(submitLabel) {
@@ -1158,69 +1386,52 @@
         }).join('');
         return '<div class="form-group">' +
           '<label class="form-label">Soil / Medium</label>' +
-          '<input class="form-input" id="soilInput" name="soil" value="' + esc(value || '') + '" placeholder="e.g. FoxFarm Ocean Forest" />' +
+          '<input class="form-input" id="soilInput" name="soil" value="' + esc(value || '') + '" placeholder="e.g. Coco, HP Promix, Fox Farm" />' +
           '<div class="preset-chips">' + chips + '</div>' +
         '</div>';
       }
 
       // =====================================================================
-      // RENDER HEADER, BOTTOM NAV & CARDS
+      // RENDERING
       // =====================================================================
       function renderHeaderAndNav() {
         var activeStage = getStageMeta(activeTab);
         document.title = state.journalName || 'Grow Journal';
         var titleEl = document.getElementById('brandTitle');
         if (titleEl) titleEl.textContent = state.journalName || 'Grow Journal';
+        updateSaveIndicator();
 
-        // Dynamically tint Header "+ Add" button and FAB to active stage color
-        var headerAdd = document.getElementById('headerAddBtn');
-        if (headerAdd) {
-          headerAdd.style.background = activeStage.color;
-          headerAdd.style.color = activeStage.textOn;
-        }
-        var fab = document.getElementById('fabBtn');
-        if (fab) {
-          fab.style.background = activeStage.color;
-          fab.style.color = activeStage.textOn;
-        }
-
-        // Color-coded Header Count Strip
-        var strip = document.getElementById('countStrip');
-        if (strip) {
-          strip.innerHTML = STAGES.map(function (st) {
-            var count = (state[st.key] || []).length;
-            return '<button type="button" class="count-pill' + (activeTab === st.key ? ' active' : '') + '" ' +
-              'style="--pill-color:' + st.color + ';--pill-dim:' + st.dim + ';" ' +
-              'data-action="switch-tab" data-tab="' + st.key + '">' +
-              '<div class="count-num">' + count + '</div>' +
-              '<div class="count-lbl">' + esc(st.short) + '</div>' +
-            '</button>';
-          }).join('');
-        }
-
-        // Color-coded Bottom Navigation Bar
-        var nav = document.getElementById('bottomNav');
+        var nav = document.getElementById('topNav');
         if (nav) {
           nav.innerHTML = STAGES.map(function (st) {
+            var count = (state[st.key] || []).length;
             return '<button type="button" class="nav-btn' + (activeTab === st.key ? ' active' : '') + '" ' +
-              'style="--nav-color:' + st.color + ';--nav-dim:' + st.dim + ';" ' +
+              'style="--nav-color:' + st.color + ';--nav-dim:' + st.dim + ';--nav-text-on:' + st.textOn + ';" ' +
               'data-action="switch-tab" data-tab="' + st.key + '">' +
               '<span class="nav-icon">' + ICONS[st.icon] + '</span>' +
-              '<span>' + esc(st.short) + '</span>' +
+              '<span>' + esc(st.label) + '</span>' +
+              '<span class="nav-badge">' + count + '</span>' +
             '</button>';
           }).join('');
+          var activeBtn = nav.querySelector('.nav-btn.active');
+          if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+            try {
+              activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            } catch (err) {}
+          }
         }
       }
 
-      function renderLogBox(stageKey, item, isBurp) {
+      function renderLogBox(stageKey, item) {
+        var isBurp = stageKey === 'dryCure';
         var logs = Array.isArray(item.logs) ? item.logs : [];
         var lastTs = logs.length > 0 ? formatTs(logs[0].ts) : (isBurp ? 'Not burped yet' : 'Not watered yet');
         var isOpen = !!expandedLogs[item.id];
-        var label = isBurp ? 'Last burped/checked' : 'Last watered';
+        var label = isBurp ? 'Last burp/check' : 'Last watered';
         var btnCls = isBurp ? 'btn-burp' : 'btn-water';
         var btnIcon = isBurp ? ICONS.wind : ICONS.drop;
-        var btnText = isBurp ? 'Log Burp/Check' : 'Water Now';
-        var histLabel = isBurp ? 'Burp/Check History' : 'Water History';
+        var btnText = isBurp ? 'Burp Now' : 'Water Now';
+        var histLabel = isBurp ? 'Burp / Check Log' : 'Water Log';
 
         var histHtml = '';
         if (isOpen) {
@@ -1239,89 +1450,112 @@
           }
         }
 
-        return '<div class="log-box">' +
-          '<div class="log-top">' +
+        return '<div class="drawer-box">' +
+          '<div class="drawer-top">' +
             '<div class="log-last">' + label + ': <strong>' + esc(lastTs) + '</strong></div>' +
-            '<div class="log-btns">' +
+            '<div class="drawer-btns">' +
               '<button type="button" class="' + btnCls + '" data-action="quick-log" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '">' + btnIcon + ' ' + btnText + '</button>' +
-              '<button type="button" class="btn-custom-log" data-action="custom-log" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '">+ Custom</button>' +
+              '<button type="button" class="btn-subtle" data-action="custom-log" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '">+ Note</button>' +
             '</div>' +
           '</div>' +
-          '<button type="button" class="log-toggle" data-action="toggle-log" data-id="' + esc(item.id) + '">' + histLabel + ' (' + logs.length + ') ' + (isOpen ? '▲' : '▼') + '</button>' +
+          '<button type="button" class="drawer-toggle" data-action="toggle-log" data-id="' + esc(item.id) + '">' + histLabel + ' (' + logs.length + ') ' + (isOpen ? '▲' : '▼') + '</button>' +
           histHtml +
         '</div>';
+      }
+
+      function renderPhotoBox(stageKey, item) {
+        var photos = Array.isArray(item.photos) ? item.photos.slice() : [];
+        photos.sort(function (a, b) { return String(a.date || '').localeCompare(String(b.date || '')); });
+        var isOpen = !!expandedPhotos[item.id];
+        var gridHtml = '';
+
+        if (isOpen) {
+          if (photos.length === 0) {
+            gridHtml = '<div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;font-size:11px;color:var(--text-muted);text-align:center;">No photos yet. Tap "+ Add Photo" to start this strain\'s timeline.</div>';
+          } else {
+            gridHtml = '<div class="photo-grid">' + photos.map(function (ph) {
+              var phStage = getStageMeta(ph.stage || stageKey);
+              var cachedSrc = photoCache[ph.photoId] || '';
+              return '<button type="button" class="photo-thumb-btn" data-action="open-lightbox" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '" data-photo-id="' + esc(ph.id) + '">' +
+                '<div class="photo-thumb-wrap">' +
+                  '<img class="photo-thumb-img" data-photo-src="' + esc(ph.photoId) + '"' + (cachedSrc ? ' src="' + cachedSrc + '"' : '') + ' alt="' + esc(item.name) + '" />' +
+                  '<span class="photo-wk-badge"><span class="photo-wk-dot" style="background:' + phStage.color + ';"></span>Wk ' + esc(ph.week) + '</span>' +
+                '</div>' +
+                '<span class="photo-date-lbl">' + esc(formatDateShort(ph.date)) + '</span>' +
+              '</button>';
+            }).join('') + '</div>';
+          }
+        }
+
+        return '<div class="drawer-box">' +
+          '<div class="drawer-top">' +
+            '<button type="button" class="drawer-toggle" data-action="toggle-photos" data-id="' + esc(item.id) + '">Photos (' + photos.length + ') ' + (isOpen ? '▲' : '▼') + '</button>' +
+            '<button type="button" class="btn-subtle" data-action="add-photo" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '">' + ICONS.camera + ' + Add Photo</button>' +
+          '</div>' +
+          gridHtml +
+        '</div>';
+      }
+
+      function hydratePhotoThumbs() {
+        var imgs = document.querySelectorAll('img[data-photo-src]');
+        imgs.forEach(function (img) {
+          var pid = img.getAttribute('data-photo-src');
+          if (!pid || img.getAttribute('src')) return;
+          getPhotoData(pid).then(function (dataUrl) {
+            if (dataUrl && img.isConnected) img.src = dataUrl;
+          });
+        });
       }
 
       function renderCard(stageKey, item) {
         var st = getStageMeta(stageKey);
         var days = daysSince(item.date);
-        var weeks = Math.floor(days / 7);
-        var badges = '';
-        var meta = '';
-        var transitionHtml = '';
-        var isBurp = stageKey === 'dryCure';
+        var weeks = Math.floor(days / 7) + 1;
+        var extraBadges = '';
+        var quickBtnHtml = '';
 
-        if (stageKey === 'seedlings') {
-          meta = 'Sprouted: ' + formatDateShort(item.date);
-          badges = '<span class="pill pill-seed">Day ' + days + '</span>' +
-            (item.soil ? '<span class="pill">' + esc(item.soil) + '</span>' : '');
-          transitionHtml = '<button type="button" class="btn-transition" style="--trans-color:var(--veg);--trans-dim:var(--veg-dim);" data-action="transition-veg" data-id="' + esc(item.id) + '">Transplant ' + ICONS.arrow + ' Veg</button>';
-        } else if (stageKey === 'vegging') {
-          meta = 'Transplanted: ' + formatDateShort(item.date);
-          badges = '<span class="pill pill-veg">Day ' + days + ' • Wk ' + (weeks + 1) + '</span>' +
-            (item.soil ? '<span class="pill">' + esc(item.soil) + '</span>' : '');
-          transitionHtml = '<button type="button" class="btn-transition" style="--trans-color:var(--flower);--trans-dim:var(--flower-dim);" data-action="transition-flower" data-id="' + esc(item.id) + '">Move ' + ICONS.arrow + ' Flower</button>';
-        } else if (stageKey === 'flower') {
-          meta = 'Flower Start: ' + formatDateShort(item.date);
-          var harvBadge = '';
-          if (item.estHarvestDate) {
-            var left = daysUntil(item.estHarvestDate);
-            if (left > 0) harvBadge = '<span class="pill pill-dry">' + left + ' days until harvest (' + formatDateShort(item.estHarvestDate) + ')</span>';
-            else if (left === 0) harvBadge = '<span class="pill pill-seed">Harvest today!</span>';
-            else harvBadge = '<span class="pill pill-warn">' + Math.abs(left) + ' days past est. harvest</span>';
+        if (stageKey === 'flower') {
+          var flwWks = Math.max(1, parseInt(item.flowerWeeks || 8, 10) || 8);
+          var estDate = addDaysToYmd(item.date, flwWks * 7);
+          var left = daysUntil(estDate);
+          if (left > 0) {
+            var wLeft = Math.floor(left / 7);
+            var dLeft = left % 7;
+            var leftTxt = wLeft > 0 ? (wLeft + 'w ' + dLeft + 'd left') : (left + ' days left');
+            extraBadges = '<span class="pill pill-dry">Harvest: ' + leftTxt + ' (' + formatDateShort(estDate) + ')</span>';
+          } else {
+            extraBadges = '<span class="pill pill-seed">Ready to Harvest! (' + formatDateShort(estDate) + ')</span>';
           }
-          badges = '<span class="pill pill-flower">Day ' + days + ' • Wk ' + (weeks + 1) + '</span>' +
-            harvBadge +
-            (item.soil ? '<span class="pill">' + esc(item.soil) + '</span>' : '');
-          transitionHtml = '<button type="button" class="btn-transition" style="--trans-color:var(--dry);--trans-dim:var(--dry-dim);" data-action="transition-dry" data-id="' + esc(item.id) + '">Harvest ' + ICONS.arrow + ' Dry/Cure</button>';
-        } else if (stageKey === 'dryCure') {
-          var isDrying = item.status !== 'curing';
-          meta = (isDrying ? 'Drying' : 'Curing') + ' since: ' + formatDateShort(item.date);
-          badges = '<span class="pill pill-dry">' + (isDrying ? 'Drying' : 'Curing') + ' • Day ' + days + ' • Wk ' + (weeks + 1) + '</span>';
-          if (isDrying) {
-            transitionHtml = '<button type="button" class="btn-transition" style="--trans-color:var(--dry);--trans-dim:var(--dry-dim);" data-action="move-to-curing" data-id="' + esc(item.id) + '">Move to Curing ' + ICONS.arrow + '</button>';
-          }
-        } else if (stageKey === 'mothers') {
-          meta = 'Mother Age (auto-updates daily)';
-          badges = '<span class="pill pill-mom">' + days + ' days old</span>' +
-            (item.soil ? '<span class="pill">' + esc(item.soil) + '</span>' : '');
         } else if (stageKey === 'clones') {
-          var inDome = item.status !== 'rooted';
-          meta = 'Cut: ' + formatDateShort(item.date);
-          badges = '<span class="pill pill-clone">' + (inDome ? ('Day ' + days + ' in dome') : ('Rooted & Growing • Day ' + days)) + '</span>' +
-            (item.soil ? '<span class="pill">' + esc(item.soil) + '</span>' : '');
-          transitionHtml = '<button type="button" class="btn-transition" style="--trans-color:var(--clone);--trans-dim:var(--clone-dim);" data-action="toggle-clone-status" data-id="' + esc(item.id) + '">' +
-            (inDome ? 'Mark Rooted' : 'Back to Dome') +
-          '</button>';
+          var cStatus = item.cloneStatus || 'Dome';
+          extraBadges = '<span class="pill pill-clone">Status: ' + esc(cStatus) + '</span>';
+          var nextStatus = cStatus === 'Dome' ? 'Rooting' : (cStatus === 'Rooting' ? 'Rooted' : 'Dome');
+          quickBtnHtml = '<button type="button" class="btn-transition" style="--trans-color:var(--clone);--trans-dim:var(--clone-dim);" data-action="cycle-clone" data-id="' + esc(item.id) + '">Set: ' + nextStatus + '</button>';
         }
 
-        var notesText = stageKey === 'dryCure' ? item.envNotes : item.notes;
+        var moveBtnHtml = '<button type="button" class="btn-transition" style="--trans-color:' + st.color + ';--trans-dim:' + st.dim + ';" data-action="open-move-modal" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '">Move / Options ' + ICONS.arrow + '</button>';
+        var actionRow = quickBtnHtml ? ('<div class="card-action-row">' + quickBtnHtml + moveBtnHtml + '</div>') : moveBtnHtml;
 
         return '<article class="plant-card" style="--card-accent:' + st.color + ';">' +
           '<div class="card-head">' +
             '<div>' +
               '<h3 class="card-name">' + esc(item.name) + '</h3>' +
-              '<div class="card-meta">' + esc(meta) + '</div>' +
+              '<div class="card-meta">Started: ' + esc(formatDateShort(item.date)) + '</div>' +
             '</div>' +
             '<div class="card-actions-top">' +
               '<button type="button" class="btn-mini" data-action="edit-plant" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '" aria-label="Edit">' + ICONS.pencil + '</button>' +
               '<button type="button" class="btn-mini danger" data-action="del-plant" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '" aria-label="Delete">' + ICONS.trash + '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="badge-row">' + badges + '</div>' +
-          (notesText ? '<div class="card-notes">' + esc(notesText) + '</div>' : '') +
-          transitionHtml +
-          renderLogBox(stageKey, item, isBurp) +
+          '<div class="badge-row">' +
+            '<span class="pill ' + st.pillCls + '">' + esc(st.label) + ' • Week ' + weeks + ' • Day ' + days + '</span>' +
+            (item.soil ? '<span class="pill">' + esc(item.soil) + '</span>' : '') +
+            extraBadges +
+          '</div>' +
+          (item.notes ? '<div class="card-notes">' + esc(item.notes) + '</div>' : '') +
+          actionRow +
+          renderLogBox(stageKey, item) +
+          renderPhotoBox(stageKey, item) +
         '</article>';
       }
 
@@ -1329,42 +1563,24 @@
         var view = document.getElementById('mainView');
         if (!view) return;
         var st = getStageMeta(activeTab);
-        var items = (state[st.key] || []).slice();
+        var items = state[st.key] || [];
 
-        var filterHtml = '';
-        if (st.key === 'dryCure') {
-          filterHtml = '<div class="filter-row" style="--filter-color:' + st.color + ';--filter-dim:' + st.dim + ';">' +
-            '<button type="button" class="filter-pill' + (dryFilter === 'all' ? ' active' : '') + '" data-action="set-dry-filter" data-val="all">All</button>' +
-            '<button type="button" class="filter-pill' + (dryFilter === 'drying' ? ' active' : '') + '" data-action="set-dry-filter" data-val="drying">Drying</button>' +
-            '<button type="button" class="filter-pill' + (dryFilter === 'curing' ? ' active' : '') + '" data-action="set-dry-filter" data-val="curing">Curing</button>' +
-          '</div>';
-          if (dryFilter !== 'all') {
-            items = items.filter(function (i) { return (i.status || 'drying') === dryFilter; });
-          }
-        } else if (st.key === 'clones') {
-          filterHtml = '<div class="filter-row" style="--filter-color:' + st.color + ';--filter-dim:' + st.dim + ';">' +
-            '<button type="button" class="filter-pill' + (cloneFilter === 'all' ? ' active' : '') + '" data-action="set-clone-filter" data-val="all">All</button>' +
-            '<button type="button" class="filter-pill' + (cloneFilter === 'dome' ? ' active' : '') + '" data-action="set-clone-filter" data-val="dome">In Dome</button>' +
-            '<button type="button" class="filter-pill' + (cloneFilter === 'rooted' ? ' active' : '') + '" data-action="set-clone-filter" data-val="rooted">Rooted &amp; Growing</button>' +
-          '</div>';
-          if (cloneFilter !== 'all') {
-            items = items.filter(function (i) { return (i.status || 'dome') === cloneFilter; });
-          }
-        }
-
-        var listHtml = items.length === 0
-          ? '<div class="empty-state"><div class="empty-title">No ' + esc(st.label.toLowerCase()) + ' yet</div><div class="empty-sub">Tap "' + esc(st.addLabel) + '" above to start tracking.</div></div>'
-          : '<div class="card-list">' + items.map(function (item) { return renderCard(st.key, item); }).join('') + '</div>';
-
-        view.innerHTML = '<div class="section-top">' +
-            '<div>' +
-              '<h1 class="section-title"><span class="section-dot" style="background:' + st.color + ';"></span>' + esc(st.label) + '</h1>' +
-              '<div class="section-sub">' + items.length + ' ' + (items.length === 1 ? 'entry' : 'entries') + '</div>' +
-            '</div>' +
-            '<button type="button" class="btn-stage-add" style="background:' + st.color + ';color:' + st.textOn + ';" data-action="add-current">' + ICONS.plus + '<span>' + esc(st.addLabel) + '</span></button>' +
+        var headerHtml = '<div class="section-top">' +
+          '<div class="section-title-wrap">' +
+            '<h1 class="section-title">' + esc(st.label) + '</h1>' +
+            '<span class="stage-count-pill" style="background:' + st.dim + ';color:' + st.color + ';">' + items.length + '</span>' +
           '</div>' +
-          filterHtml +
-          listHtml;
+          '<button type="button" class="btn-stage-add" style="background:' + st.color + ';color:' + st.textOn + ';" data-action="add-current">' +
+            ICONS.plus + ' <span>Add</span>' +
+          '</button>' +
+        '</div>';
+
+        var bodyHtml = items.length === 0
+          ? '<div class="empty-state"><div class="empty-title">No plants in ' + esc(st.label) + '</div><div class="empty-sub">Tap "+ Add" to log your first strain here.</div></div>'
+          : '<div class="card-list">' + items.map(function (it) { return renderCard(st.key, it); }).join('') + '</div>';
+
+        view.innerHTML = headerHtml + bodyHtml;
+        hydratePhotoThumbs();
       }
 
       function renderAll() {
@@ -1373,82 +1589,62 @@
       }
 
       // =====================================================================
-      // MODALS: ADD / EDIT / TRANSITION / LOG / RENAME / SETTINGS
+      // MODALS: ADD/EDIT PLANT, MOVE/COPY, LOGS, PHOTOS, SAVE & SETTINGS
       // =====================================================================
       function openPlantModal(stageKey, existing) {
-        var isEdit = !!existing;
         var st = getStageMeta(stageKey);
-        var title = isEdit ? ('Edit ' + st.short) : st.addLabel;
-        var html = '<form id="modalForm">' +
-          '<div class="form-group"><label class="form-label">Plant / Strain Name</label>' +
-          '<input class="form-input" name="name" required value="' + esc(existing ? existing.name : '') + '" placeholder="e.g. Blue Dream #1" /></div>';
+        var isEdit = !!existing;
+        var item = existing || { name: '', date: todayYmd(), soil: 'Fox Farm', notes: '', flowerWeeks: 8, cloneStatus: 'Dome' };
 
-        if (stageKey === 'mothers') {
-          var ageVal = existing ? daysSince(existing.date) : 30;
-          html += '<div class="form-group"><label class="form-label">Current Age (in days)</label>' +
-            '<input class="form-input" type="number" min="0" name="ageDays" required value="' + esc(ageVal) + '" /></div>';
-        } else {
-          var dateLbl = stageKey === 'seedlings' ? 'Sprout Date Above Soil'
-            : stageKey === 'vegging' ? 'Transplant / Veg Start Date'
-            : stageKey === 'flower' ? 'Flip / Flower Start Date'
-            : stageKey === 'dryCure' ? 'Start Date'
-            : 'Cut Date';
-          html += '<div class="form-group"><label class="form-label">' + dateLbl + '</label>' +
-            '<input class="form-input" type="date" name="date" required value="' + esc(existing ? existing.date : todayYmd()) + '" /></div>';
-        }
-
+        var extraFields = '';
         if (stageKey === 'flower') {
-          html += '<div class="form-group"><label class="form-label">Estimated Finish / Harvest Date</label>' +
-            '<input class="form-input" type="date" name="estHarvestDate" value="' + esc(existing && existing.estHarvestDate ? existing.estHarvestDate : offsetYmd(60)) + '" /></div>';
+          extraFields = '<div class="form-group"><label class="form-label">Expected Flower Weeks</label>' +
+            '<input class="form-input" type="number" min="4" max="20" name="flowerWeeks" value="' + esc(item.flowerWeeks || 8) + '" /></div>';
+        } else if (stageKey === 'clones') {
+          var cs = item.cloneStatus || 'Dome';
+          extraFields = '<div class="form-group"><label class="form-label">Clone Status</label>' +
+            '<select class="form-input" name="cloneStatus">' +
+              '<option value="Dome"' + (cs === 'Dome' ? ' selected' : '') + '>Dome</option>' +
+              '<option value="Rooting"' + (cs === 'Rooting' ? ' selected' : '') + '>Rooting</option>' +
+              '<option value="Rooted"' + (cs === 'Rooted' ? ' selected' : '') + '>Rooted</option>' +
+            '</select></div>';
         }
 
-        if (stageKey === 'dryCure') {
-          var curStatus = existing ? (existing.status || 'drying') : 'drying';
-          html += '<div class="form-group"><label class="form-label">Stage</label>' +
-            '<select class="form-input" name="status">' +
-              '<option value="drying"' + (curStatus === 'drying' ? ' selected' : '') + '>Drying</option>' +
-              '<option value="curing"' + (curStatus === 'curing' ? ' selected' : '') + '>Curing</option>' +
-            '</select></div>' +
-            '<div class="form-group"><label class="form-label">Temp / RH Notes</label>' +
-            '<input class="form-input" name="envNotes" value="' + esc(existing ? (existing.envNotes || '') : '') + '" placeholder="e.g. 60°F / 60% RH" /></div>';
-        } else {
-          if (stageKey === 'clones') {
-            var cStatus = existing ? (existing.status || 'dome') : 'dome';
-            html += '<div class="form-group"><label class="form-label">Clone Status</label>' +
-              '<select class="form-input" name="status">' +
-                '<option value="dome"' + (cStatus === 'dome' ? ' selected' : '') + '>In Cloning Dome</option>' +
-                '<option value="rooted"' + (cStatus === 'rooted' ? ' selected' : '') + '>Rooted &amp; Growing</option>' +
-              '</select></div>';
-          }
-          html += soilFieldHtml(existing ? existing.soil : '');
-          html += '<div class="form-group"><label class="form-label">Notes (optional)</label>' +
-            '<textarea class="form-input" name="notes" rows="2" placeholder="Optional notes...">' + esc(existing ? (existing.notes || '') : '') + '</textarea></div>';
-        }
+        var html = '<form id="modalForm">' +
+          '<div class="form-group"><label class="form-label">Strain / Plant Name</label>' +
+            '<input class="form-input" name="name" required value="' + esc(item.name) + '" placeholder="e.g. Blue Dream #1" /></div>' +
+          '<div class="form-group"><label class="form-label">Stage Start Date</label>' +
+            '<input class="form-input" type="date" name="date" required value="' + esc(item.date || todayYmd()) + '" /></div>' +
+          extraFields +
+          soilFieldHtml(item.soil) +
+          '<div class="form-group"><label class="form-label">Notes</label>' +
+            '<textarea class="form-input" name="notes" rows="3" placeholder="Nutrients, pot size, environment...">' + esc(item.notes || '') + '</textarea></div>' +
+          formFooter(isEdit ? 'Save Changes' : st.addLabel) +
+        '</form>';
 
-        html += formFooter(isEdit ? 'Save Changes' : 'Add Plant') + '</form>';
-
-        openModal(title, html, function (fd) {
+        openModal(isEdit ? ('Edit ' + item.name) : st.addLabel, html, function (fd) {
           var name = (fd.get('name') || '').trim();
           if (!name) return;
-          var dateVal = stageKey === 'mothers'
-            ? offsetYmd(-(Math.max(0, parseInt(fd.get('ageDays') || '0', 10) || 0)))
-            : (fd.get('date') || todayYmd());
-
-          var record = existing ? existing : { id: uid(stageKey), logs: [] };
-          record.name = name;
-          record.date = dateVal;
-          if (stageKey === 'flower') record.estHarvestDate = fd.get('estHarvestDate') || '';
-          if (stageKey === 'dryCure') {
-            record.status = fd.get('status') || 'drying';
-            record.envNotes = (fd.get('envNotes') || '').trim();
-          } else {
-            record.soil = (fd.get('soil') || '').trim();
-            record.notes = (fd.get('notes') || '').trim();
-            if (stageKey === 'clones') record.status = fd.get('status') || 'dome';
+          var rec = {
+            id: isEdit ? item.id : uid(stageKey),
+            name: name,
+            date: fd.get('date') || todayYmd(),
+            soil: (fd.get('soil') || '').trim(),
+            notes: (fd.get('notes') || '').trim(),
+            logs: isEdit && Array.isArray(item.logs) ? item.logs : [],
+            photos: isEdit && Array.isArray(item.photos) ? item.photos : []
+          };
+          if (stageKey === 'flower') {
+            rec.flowerWeeks = Math.max(1, parseInt(fd.get('flowerWeeks') || '8', 10) || 8);
+          }
+          if (stageKey === 'clones') {
+            rec.cloneStatus = fd.get('cloneStatus') || 'Dome';
           }
 
-          if (!existing) {
-            state[stageKey].unshift(record);
+          if (isEdit) {
+            state[stageKey] = (state[stageKey] || []).map(function (p) { return p.id === item.id ? rec : p; });
+          } else {
+            state[stageKey].unshift(rec);
           }
           saveState();
           closeModal();
@@ -1457,65 +1653,140 @@
         });
       }
 
-      function openTransitionModal(fromStage, toStage, item) {
-        var title = toStage === 'vegging' ? 'Transplant to Vegging'
-          : toStage === 'flower' ? 'Move to Flowering'
-          : 'Harvest to Dry/Cure';
+      function openMoveModal(fromStage, item) {
+        var curMeta = getStageMeta(fromStage);
+        var defaultTarget = fromStage === 'seedlings' ? 'vegging'
+          : fromStage === 'vegging' ? 'flower'
+          : fromStage === 'flower' ? 'dryCure'
+          : fromStage === 'mothers' ? 'clones'
+          : 'vegging';
+        var selectedTarget = defaultTarget;
+
+        var stageBtns = STAGES.map(function (st) {
+          return '<button type="button" class="stage-opt-btn' + (st.key === selectedTarget ? ' selected' : '') + '" ' +
+            'style="--opt-color:' + st.color + ';--opt-dim:' + st.dim + ';" data-move-target="' + st.key + '">' +
+            '<span class="stage-opt-dot"></span><span>' + esc(st.label) + '</span>' +
+          '</button>';
+        }).join('');
+
         var html = '<form id="modalForm">' +
-          '<div class="modal-info-box">Moving <strong>' + esc(item.name) + '</strong> to <strong>' + title.split(' to ')[1] + '</strong>.</div>' +
-          '<div class="form-group"><label class="form-label">Start Date</label>' +
-          '<input class="form-input" type="date" name="date" required value="' + todayYmd() + '" /></div>';
+          '<div class="modal-info-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '<strong style="color:#fff;font-size:14px;">' + esc(item.name) + '</strong>' +
+            '<span class="pill ' + curMeta.pillCls + '">Current: ' + esc(curMeta.label) + '</span>' +
+          '</div>' +
+          '<div class="form-group"><label class="form-label">Destination Stage</label>' +
+            '<div class="stage-option-grid" id="moveStageGrid">' + stageBtns + '</div></div>' +
+          '<div class="form-group"><label class="form-label">Stage Start Date</label>' +
+            '<input class="form-input" type="date" name="date" required value="' + todayYmd() + '" /></div>' +
+          '<div class="form-group" id="moveFlowerWrap" style="display:' + (selectedTarget === 'flower' ? 'block' : 'none') + ';">' +
+            '<label class="form-label">Expected Flower Weeks</label>' +
+            '<input class="form-input" type="number" min="4" max="20" name="flowerWeeks" value="' + esc(item.flowerWeeks || 8) + '" /></div>' +
+          '<label class="keep-copy-box" for="keepCopyCheck">' +
+            '<input type="checkbox" id="keepCopyCheck" name="keepCopy" />' +
+            '<div>' +
+              '<div class="keep-copy-title">Keep a copy in ' + esc(curMeta.label) + '</div>' +
+              '<div class="keep-copy-sub">Original stays intact while a duplicate (with its logs &amp; photos) is added to the chosen stage.</div>' +
+            '</div>' +
+          '</label>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn-cancel" data-action="close-modal">Cancel</button>' +
+            '<button type="submit" class="btn-submit" id="moveSubmitBtn">Move to ' + esc(getStageMeta(selectedTarget).label) + '</button>' +
+          '</div>' +
+        '</form>';
 
-        if (toStage === 'flower') {
-          html += '<div class="form-group"><label class="form-label">Estimated Harvest Date</label>' +
-            '<input class="form-input" type="date" name="estHarvestDate" value="' + offsetYmd(63) + '" /></div>';
-        }
-        if (toStage === 'dryCure') {
-          html += '<div class="form-group"><label class="form-label">Temp / RH Notes</label>' +
-            '<input class="form-input" name="envNotes" placeholder="e.g. 60°F / 60% RH" /></div>';
-        } else {
-          html += soilFieldHtml(item.soil || '');
-        }
-        html += formFooter('Confirm Move') + '</form>';
+        openModal('Move or Copy Plant', html, function (fd) {
+          var targetStage = selectedTarget;
+          var targetMeta = getStageMeta(targetStage);
+          var keepCopy = !!fd.get('keepCopy');
+          var newDate = fd.get('date') || todayYmd();
+          var flwWks = Math.max(1, parseInt(fd.get('flowerWeeks') || '8', 10) || 8);
 
-        openModal(title, html, function (fd) {
-          state[fromStage] = state[fromStage].filter(function (p) { return p.id !== item.id; });
-          var moved = {
-            id: uid(toStage),
-            name: item.name,
-            date: fd.get('date') || todayYmd(),
-            logs: toStage === 'dryCure' ? [] : (item.logs || [])
-          };
-          if (toStage === 'dryCure') {
-            moved.status = 'drying';
-            moved.envNotes = (fd.get('envNotes') || '').trim();
-          } else {
-            moved.soil = (fd.get('soil') || '').trim();
-            moved.notes = item.notes || '';
-            if (toStage === 'flower') moved.estHarvestDate = fd.get('estHarvestDate') || '';
+          function buildDest(photosArr, logsArr) {
+            var rec = {
+              id: keepCopy ? uid(targetStage) : item.id,
+              name: item.name,
+              date: newDate,
+              soil: item.soil || '',
+              notes: item.notes || '',
+              logs: logsArr,
+              photos: photosArr
+            };
+            if (targetStage === 'flower') rec.flowerWeeks = flwWks;
+            if (targetStage === 'clones') rec.cloneStatus = 'Dome';
+            return rec;
           }
-          state[toStage].unshift(moved);
-          activeTab = toStage;
-          saveState();
-          closeModal();
-          renderAll();
-          showToast('Moved ' + item.name);
+
+          if (!keepCopy) {
+            state[fromStage] = (state[fromStage] || []).filter(function (p) { return p.id !== item.id; });
+            state[targetStage].unshift(buildDest(
+              Array.isArray(item.photos) ? item.photos.slice() : [],
+              Array.isArray(item.logs) ? item.logs.slice() : []
+            ));
+            activeTab = targetStage;
+            saveState();
+            closeModal();
+            renderAll();
+            showToast('Moved ' + item.name + ' to ' + targetMeta.label);
+            return;
+          }
+
+          var copiedLogs = (Array.isArray(item.logs) ? item.logs : []).map(function (l) {
+            return { id: uid('log'), ts: l.ts, note: l.note || '' };
+          });
+          var origPhotos = Array.isArray(item.photos) ? item.photos : [];
+          Promise.all(origPhotos.map(function (ph) {
+            var newPhotoId = uid('img');
+            var metaCopy = { id: uid('ph'), photoId: newPhotoId, date: ph.date, stage: ph.stage, week: ph.week, day: ph.day, caption: ph.caption || '' };
+            return getPhotoData(ph.photoId).then(function (dataUrl) {
+              if (dataUrl) return savePhotoData(newPhotoId, dataUrl).then(function () { return metaCopy; });
+              return metaCopy;
+            });
+          })).then(function (copiedPhotos) {
+            state[targetStage].unshift(buildDest(copiedPhotos, copiedLogs));
+            activeTab = targetStage;
+            saveState();
+            closeModal();
+            renderAll();
+            showToast('Copied ' + item.name + ' to ' + targetMeta.label);
+          });
         });
+
+        var grid = document.getElementById('moveStageGrid');
+        var keepCheck = document.getElementById('keepCopyCheck');
+        var submitBtn = document.getElementById('moveSubmitBtn');
+        var flowerWrap = document.getElementById('moveFlowerWrap');
+
+        function syncMoveUi() {
+          var tMeta = getStageMeta(selectedTarget);
+          if (flowerWrap) flowerWrap.style.display = selectedTarget === 'flower' ? 'block' : 'none';
+          if (submitBtn) submitBtn.textContent = ((keepCheck && keepCheck.checked) ? 'Copy to ' : 'Move to ') + tMeta.label;
+        }
+
+        if (grid) {
+          grid.addEventListener('click', function (ev) {
+            var b = ev.target.closest('[data-move-target]');
+            if (!b) return;
+            selectedTarget = b.getAttribute('data-move-target') || selectedTarget;
+            grid.querySelectorAll('[data-move-target]').forEach(function (el) {
+              el.classList.toggle('selected', el.getAttribute('data-move-target') === selectedTarget);
+            });
+            syncMoveUi();
+          });
+        }
+        if (keepCheck) keepCheck.addEventListener('change', syncMoveUi);
       }
 
       function openCustomLogModal(stageKey, item) {
         var isBurp = stageKey === 'dryCure';
         var html = '<form id="modalForm">' +
           '<div class="form-group"><label class="form-label">Date &amp; Time</label>' +
-          '<input class="form-input" type="datetime-local" name="dt" required value="' + nowLocalDatetimeInput() + '" /></div>' +
+            '<input class="form-input" type="datetime-local" name="dt" required value="' + nowLocalDatetimeInput() + '" /></div>' +
           '<div class="form-group"><label class="form-label">Note (optional)</label>' +
-          '<input class="form-input" name="note" placeholder="' + (isBurp ? 'e.g. 15 min burp, 62% RH' : 'e.g. pH 6.2 + CalMag') + '" /></div>' +
+            '<input class="form-input" name="note" placeholder="' + (isBurp ? 'e.g. 15 min burp, 62% RH' : 'e.g. pH 6.2 + CalMag') + '" /></div>' +
           formFooter(isBurp ? 'Log Burp / Check' : 'Log Watering') +
         '</form>';
-
-        openModal((isBurp ? 'Custom Burp: ' : 'Custom Water: ') + item.name, html, function (fd) {
-          var dtVal = fd.get('dt');
-          var d = dtVal ? new Date(dtVal) : new Date();
+        openModal((isBurp ? 'Burp Log: ' : 'Water Log: ') + item.name, html, function (fd) {
+          var d = fd.get('dt') ? new Date(fd.get('dt')) : new Date();
           var iso = isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
           if (!Array.isArray(item.logs)) item.logs = [];
           item.logs.unshift({ id: uid('log'), ts: iso, note: (fd.get('note') || '').trim() });
@@ -1527,15 +1798,113 @@
         });
       }
 
+      function openAddPhotoModal(stageKey, item) {
+        pendingPhotoDataUrl = null;
+        var st = getStageMeta(stageKey);
+        var initDate = todayYmd();
+        var initAge = calcPhotoAge(item.date, initDate);
+
+        var html = '<form id="modalForm">' +
+          '<div class="form-group"><label class="form-label">Select or Take Photo</label>' +
+            '<label class="upload-dropzone">' +
+              '<input type="file" id="photoFileInput" accept="image/*" style="display:none;" />' +
+              '<img id="photoPreviewImg" class="upload-preview" alt="Preview" />' +
+              '<span id="photoDropHint" style="display:flex;flex-direction:column;align-items:center;gap:6px;">' +
+                ICONS.camera + '<span style="font-weight:700;color:#fff;">Tap to choose photo</span>' +
+              '</span>' +
+            '</label></div>' +
+          '<div class="age-preview-pill">' +
+            '<span class="photo-wk-dot" style="background:' + st.color + ';"></span>' +
+            '<span id="agePreviewText">' + esc(st.short) + ' • Week ' + initAge.week + ' • Day ' + initAge.day + '</span>' +
+          '</div>' +
+          '<div class="form-group"><label class="form-label">Photo Date</label>' +
+            '<input class="form-input" type="date" id="photoDateInput" name="date" required value="' + initDate + '" /></div>' +
+          '<div class="form-group"><label class="form-label">Week Override (optional)</label>' +
+            '<input class="form-input" type="number" min="1" id="photoWeekOverride" name="weekOverride" placeholder="Auto: Week ' + initAge.week + '" /></div>' +
+          '<div class="form-group"><label class="form-label">Caption (optional)</label>' +
+            '<input class="form-input" name="caption" placeholder="e.g. Topped today, trichomes cloudy" /></div>' +
+          formFooter('Save Photo') +
+        '</form>';
+
+        openModal('Add Photo: ' + item.name, html, function (fd) {
+          if (!pendingPhotoDataUrl) { showToast('Please select a photo first'); return; }
+          var pDate = fd.get('date') || todayYmd();
+          var age = calcPhotoAge(item.date, pDate);
+          var ov = parseInt(fd.get('weekOverride') || '', 10);
+          var finalWeek = (!isNaN(ov) && ov >= 1) ? ov : age.week;
+          var photoId = uid('img');
+          var dataUrl = pendingPhotoDataUrl;
+
+          savePhotoData(photoId, dataUrl).then(function () {
+            if (!Array.isArray(item.photos)) item.photos = [];
+            item.photos.push({ id: uid('ph'), photoId: photoId, date: pDate, stage: stageKey, week: finalWeek, day: age.day, caption: (fd.get('caption') || '').trim() });
+            expandedPhotos[item.id] = true;
+            saveState();
+            closeModal();
+            renderMain();
+            showToast('Photo added (Week ' + finalWeek + ')');
+          });
+        });
+
+        var fileInput = document.getElementById('photoFileInput');
+        var previewImg = document.getElementById('photoPreviewImg');
+        var dropHint = document.getElementById('photoDropHint');
+        var dateInput = document.getElementById('photoDateInput');
+        var wkOverride = document.getElementById('photoWeekOverride');
+        var ageText = document.getElementById('agePreviewText');
+
+        function updateAgePreview() {
+          if (!ageText || !dateInput) return;
+          var age = calcPhotoAge(item.date, dateInput.value || todayYmd());
+          var ov = wkOverride ? parseInt(wkOverride.value || '', 10) : NaN;
+          var wk = (!isNaN(ov) && ov >= 1) ? ov : age.week;
+          if (wkOverride) wkOverride.placeholder = 'Auto: Week ' + age.week;
+          ageText.textContent = st.short + ' • Week ' + wk + ' • Day ' + age.day;
+        }
+
+        if (dateInput) dateInput.addEventListener('change', updateAgePreview);
+        if (wkOverride) wkOverride.addEventListener('input', updateAgePreview);
+        if (fileInput) {
+          fileInput.addEventListener('change', function () {
+            var file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            compressImageFile(file).then(function (dataUrl) {
+              pendingPhotoDataUrl = dataUrl;
+              if (previewImg) { previewImg.src = dataUrl; previewImg.style.display = 'block'; }
+              if (dropHint) dropHint.style.display = 'none';
+            }).catch(function () { showToast('Could not read image'); });
+          });
+        }
+      }
+
+      function openLightboxModal(stageKey, item, ph) {
+        var phStage = getStageMeta(ph.stage || stageKey);
+        var html = '<img id="lightboxImg" class="lightbox-img" alt="' + esc(item.name) + '" />' +
+          '<div class="badge-row" style="margin-bottom:10px;">' +
+            '<span class="pill ' + phStage.pillCls + '">' + esc(phStage.label) + '</span>' +
+            '<span class="pill">Week ' + esc(ph.week) + ' • Day ' + esc(ph.day) + '</span>' +
+            '<span class="pill">' + esc(formatDateShort(ph.date)) + '</span>' +
+          '</div>' +
+          (ph.caption ? '<div class="card-notes" style="margin-bottom:12px;">' + esc(ph.caption) + '</div>' : '') +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn-cancel" style="color:var(--danger);border-color:rgba(248,113,113,0.4);" data-action="del-photo" data-stage="' + stageKey + '" data-id="' + esc(item.id) + '" data-photo-id="' + esc(ph.id) + '">Delete Photo</button>' +
+            '<button type="button" class="btn-submit" data-action="close-modal">Close</button>' +
+          '</div>';
+        openModal(item.name, html, null);
+        getPhotoData(ph.photoId).then(function (dataUrl) {
+          var imgEl = document.getElementById('lightboxImg');
+          if (imgEl && dataUrl) imgEl.src = dataUrl;
+        });
+      }
+
       function openEditTitleModal() {
         var html = '<form id="modalForm">' +
           '<div class="form-group"><label class="form-label">Journal Name</label>' +
-          '<input class="form-input" name="journalName" value="' + esc(state.journalName) + '" placeholder="Grow Journal" /></div>' +
+            '<input class="form-input" name="journalName" value="' + esc(state.journalName) + '" placeholder="Grow Journal" /></div>' +
           formFooter('Save Name') +
         '</form>';
         openModal('Rename Journal', html, function (fd) {
-          var val = (fd.get('journalName') || '').trim();
-          state.journalName = val || 'Grow Journal';
+          state.journalName = (fd.get('journalName') || '').trim() || 'Grow Journal';
           saveState();
           closeModal();
           renderHeaderAndNav();
@@ -1543,42 +1912,116 @@
         });
       }
 
-      function openSettingsModal() {
-        var html = '<div class="modal-info-box">All plants and watering/burp logs save automatically to your device storage.</div>' +
-          '<div style="display:flex;flex-direction:column;gap:10px;">' +
-            '<button type="button" class="btn-cancel" data-action="edit-title">Rename Journal</button>' +
-            '<button type="button" class="btn-cancel" data-action="export-backup">Export JSON Backup</button>' +
-            '<label class="btn-cancel" style="text-align:center;cursor:pointer;">Import JSON Backup<input type="file" id="importBackupInput" accept=".json,application/json" style="display:none;" /></label>' +
-            '<button type="button" class="btn-cancel" data-action="restore-demo">Reset Demo Data</button>' +
-            '<button type="button" class="btn-cancel" style="color:var(--danger);border-color:rgba(248,113,113,0.4);" data-action="clear-all">Clear All Data</button>' +
-            '<button type="button" class="btn-submit" data-action="close-modal">Done</button>' +
-          '</div>';
-        openModal('Settings', html, null);
-
-        var imp = document.getElementById('importBackupInput');
-        if (imp) {
-          imp.addEventListener('change', function () {
-            var file = imp.files && imp.files[0];
-            if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function (ev) {
-              try {
-                state = normalizeState(JSON.parse(ev.target.result));
-                saveState();
+      function bindJsonImportInput(inputId) {
+        var imp = document.getElementById(inputId);
+        if (!imp) return;
+        imp.addEventListener('change', function () {
+          var file = imp.files && imp.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = JSON.parse(ev.target.result);
+              state = normalizeState(parsed);
+              saveState();
+              var pMap = (parsed && (parsed.photos || parsed.photosData)) || {};
+              Promise.all(Object.keys(pMap).map(function (k) { return savePhotoData(k, pMap[k]); })).then(function () {
                 closeModal();
                 renderAll();
-                showToast('Backup imported');
-              } catch (err) {
-                showToast('Invalid JSON file');
-              }
-            };
-            reader.readAsText(file);
-          });
-        }
+                showToast('Backup loaded');
+              });
+            } catch (err) {
+              showToast('Invalid JSON file');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      function downloadUpdatedHtmlFile() {
+        showToast('Building saved HTML...');
+        getAllPhotosMap().then(function (photosMap) {
+          try {
+            state.savedAt = Date.now();
+            state.hasUserSaved = true;
+            writeStorage(state);
+            updateSaveIndicator();
+
+            var payload = Object.assign({}, state, { photos: photosMap });
+            var closeScriptRe = new RegExp('<' + '/script', 'gi');
+            var safeJson = JSON.stringify(payload).replace(closeScriptRe, '<' + '\\/script');
+
+            var clone = document.documentElement.cloneNode(true);
+            var cloneBody = clone.querySelector('body');
+            if (cloneBody) cloneBody.classList.remove('modal-open');
+            var cloneModal = clone.querySelector('#modalBackdrop');
+            if (cloneModal) cloneModal.classList.remove('open');
+            var cloneModalBody = clone.querySelector('#modalBody');
+            if (cloneModalBody) cloneModalBody.innerHTML = '';
+            var cloneToast = clone.querySelector('#toast');
+            if (cloneToast) { cloneToast.classList.remove('show'); cloneToast.textContent = ''; }
+            var embedEl = clone.querySelector('#embedded-journal-data');
+            if (embedEl) embedEl.textContent = safeJson;
+
+            var htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+            var safeName = (state.journalName || 'grow-journal').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'grow-journal';
+            var blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = safeName + '-saved.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Saved ' + safeName + '-saved.html');
+          } catch (err) {
+            showToast('Could not build HTML file');
+          }
+        });
+      }
+
+      function openSaveModal() {
+        var savedOk = saveState();
+        var lastSavedStr = state.savedAt ? formatTs(new Date(state.savedAt).toISOString()) : 'Not saved yet';
+        var html = '<div class="save-card primary">' +
+            '<div class="save-card-title"><span>Download Saved HTML File</span><span class="pill pill-veg">Recommended</span></div>' +
+            '<div class="save-card-desc">Bakes all plants, logs, and photos directly inside a new HTML file so it never resets to the template.</div>' +
+            '<button type="button" class="btn-submit" style="width:100%;" data-action="save-html-file">' + ICONS.save + ' Download Saved HTML File</button>' +
+          '</div>' +
+          '<div class="save-card">' +
+            '<div class="save-card-title"><span>JSON Backup (Includes Photos)</span></div>' +
+            '<div class="save-card-desc">Last saved: <strong>' + esc(lastSavedStr) + '</strong></div>' +
+            '<div class="save-btn-row">' +
+              '<button type="button" class="btn-cancel" data-action="export-backup">Export .json</button>' +
+              '<label class="btn-cancel" style="text-align:center;cursor:pointer;">Import .json<input type="file" id="saveModalImportInput" accept=".json,application/json" style="display:none;" /></label>' +
+            '</div>' +
+          '</div>' +
+          '<div class="save-card">' +
+            '<div class="save-card-title"><span>Clear Template / Start Fresh</span></div>' +
+            '<div class="save-card-desc">Removes all demo plants and saves an empty journal.</div>' +
+            '<button type="button" class="btn-cancel" style="width:100%;color:var(--danger);border-color:rgba(248,113,113,0.4);" data-action="confirm-clear-all">Clear Template / Start Fresh</button>' +
+          '</div>' +
+          '<div class="modal-actions"><button type="button" class="btn-submit" data-action="close-modal">Done</button></div>';
+        openModal('Save & Load Journal', html, null);
+        bindJsonImportInput('saveModalImportInput');
+        if (savedOk) showToast('Saved to browser');
+      }
+
+      function openSettingsModal() {
+        var html = '<div style="display:flex;flex-direction:column;gap:10px;">' +
+          '<button type="button" class="btn-cancel" data-action="edit-title">Rename Journal</button>' +
+          '<button type="button" class="btn-cancel" data-action="export-backup">Export JSON Backup</button>' +
+          '<label class="btn-cancel" style="text-align:center;cursor:pointer;">Import JSON Backup<input type="file" id="settingsImportInput" accept=".json,application/json" style="display:none;" /></label>' +
+          '<button type="button" class="btn-cancel" style="color:var(--danger);border-color:rgba(248,113,113,0.4);" data-action="confirm-clear-all">Clear Template / Start Fresh</button>' +
+          '<button type="button" class="btn-submit" data-action="close-modal">Done</button>' +
+        '</div>';
+        openModal('Settings', html, null);
+        bindJsonImportInput('settingsImportInput');
       }
 
       // =====================================================================
-      // EVENT DELEGATION
+      // GLOBAL EVENT DELEGATION
       // =====================================================================
       document.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-action]');
@@ -1596,57 +2039,55 @@
         } else if (action === 'add-current') {
           openPlantModal(activeTab, null);
         } else if (action === 'edit-plant') {
-          var item = (state[stage] || []).find(function (p) { return p.id === id; });
-          if (item) openPlantModal(stage, item);
+          var eItem = (state[stage] || []).find(function (p) { return p.id === id; });
+          if (eItem) openPlantModal(stage, eItem);
         } else if (action === 'del-plant') {
-          state[stage] = (state[stage] || []).filter(function (p) { return p.id !== id; });
-          saveState();
-          renderAll();
-          showToast('Plant removed');
-        } else if (action === 'transition-veg') {
-          var sItem = state.seedlings.find(function (p) { return p.id === id; });
-          if (sItem) openTransitionModal('seedlings', 'vegging', sItem);
-        } else if (action === 'transition-flower') {
-          var vItem = state.vegging.find(function (p) { return p.id === id; });
-          if (vItem) openTransitionModal('vegging', 'flower', vItem);
-        } else if (action === 'transition-dry') {
-          var fItem = state.flower.find(function (p) { return p.id === id; });
-          if (fItem) openTransitionModal('flower', 'dryCure', fItem);
-        } else if (action === 'move-to-curing') {
-          var dItem = state.dryCure.find(function (p) { return p.id === id; });
-          if (dItem) {
-            dItem.status = 'curing';
-            dItem.date = todayYmd();
-            saveState();
-            renderMain();
-            showToast('Moved to Curing');
+          var delItem = (state[stage] || []).find(function (p) { return p.id === id; });
+          if (delItem) {
+            openConfirmModal(
+              'Delete ' + delItem.name + '?',
+              'This will permanently remove this plant, its logs, and all attached photos.',
+              'Delete',
+              function () {
+                if (Array.isArray(delItem.photos)) {
+                  delItem.photos.forEach(function (ph) { if (ph && ph.photoId) deletePhotoData(ph.photoId); });
+                }
+                state[stage] = (state[stage] || []).filter(function (p) { return p.id !== id; });
+                saveState();
+                closeModal();
+                renderAll();
+                showToast('Deleted ' + delItem.name);
+              }
+            );
           }
-        } else if (action === 'toggle-clone-status') {
-          var cItem = state.clones.find(function (p) { return p.id === id; });
+        } else if (action === 'confirm-yes') {
+          var fn = currentConfirmHandler;
+          currentConfirmHandler = null;
+          if (typeof fn === 'function') fn();
+        } else if (action === 'open-move-modal') {
+          var mItem = (state[stage] || []).find(function (p) { return p.id === id; });
+          if (mItem) openMoveModal(stage, mItem);
+        } else if (action === 'cycle-clone') {
+          var cItem = (state.clones || []).find(function (p) { return p.id === id; });
           if (cItem) {
-            cItem.status = cItem.status === 'rooted' ? 'dome' : 'rooted';
+            var cur = cItem.cloneStatus || 'Dome';
+            cItem.cloneStatus = cur === 'Dome' ? 'Rooting' : (cur === 'Rooting' ? 'Rooted' : 'Dome');
             saveState();
             renderMain();
-            showToast(cItem.status === 'rooted' ? 'Marked Rooted & Growing' : 'Moved back to Dome');
+            showToast('Clone status: ' + cItem.cloneStatus);
           }
-        } else if (action === 'set-dry-filter') {
-          dryFilter = btn.getAttribute('data-val') || 'all';
-          renderMain();
-        } else if (action === 'set-clone-filter') {
-          cloneFilter = btn.getAttribute('data-val') || 'all';
-          renderMain();
         } else if (action === 'quick-log') {
-          var pItem = (state[stage] || []).find(function (p) { return p.id === id; });
-          if (pItem) {
-            if (!Array.isArray(pItem.logs)) pItem.logs = [];
-            pItem.logs.unshift({ id: uid('log'), ts: new Date().toISOString(), note: '' });
+          var qItem = (state[stage] || []).find(function (p) { return p.id === id; });
+          if (qItem) {
+            if (!Array.isArray(qItem.logs)) qItem.logs = [];
+            qItem.logs.unshift({ id: uid('log'), ts: new Date().toISOString(), note: '' });
             saveState();
             renderMain();
             showToast(stage === 'dryCure' ? 'Burp logged' : 'Watered now');
           }
         } else if (action === 'custom-log') {
-          var cpItem = (state[stage] || []).find(function (p) { return p.id === id; });
-          if (cpItem) openCustomLogModal(stage, cpItem);
+          var clItem = (state[stage] || []).find(function (p) { return p.id === id; });
+          if (clItem) openCustomLogModal(stage, clItem);
         } else if (action === 'toggle-log') {
           expandedLogs[id] = !expandedLogs[id];
           renderMain();
@@ -1654,47 +2095,95 @@
           var logId = btn.getAttribute('data-log-id');
           var lpItem = (state[stage] || []).find(function (p) { return p.id === id; });
           if (lpItem && Array.isArray(lpItem.logs)) {
-            lpItem.logs = lpItem.logs.filter(function (l) { return l.id !== logId; });
-            saveState();
-            renderMain();
-            showToast('Log removed');
+            openConfirmModal(
+              'Delete Log Entry?',
+              'This will permanently remove this log entry from ' + lpItem.name + '.',
+              'Delete',
+              function () {
+                lpItem.logs = lpItem.logs.filter(function (l) { return l.id !== logId; });
+                saveState();
+                closeModal();
+                renderMain();
+                showToast('Log removed');
+              }
+            );
+          }
+        } else if (action === 'toggle-photos') {
+          expandedPhotos[id] = !expandedPhotos[id];
+          renderMain();
+        } else if (action === 'add-photo') {
+          var apItem = (state[stage] || []).find(function (p) { return p.id === id; });
+          if (apItem) openAddPhotoModal(stage, apItem);
+        } else if (action === 'open-lightbox') {
+          var lbPid = btn.getAttribute('data-photo-id');
+          var lbItem = (state[stage] || []).find(function (p) { return p.id === id; });
+          if (lbItem && Array.isArray(lbItem.photos)) {
+            var phObj = lbItem.photos.find(function (x) { return x.id === lbPid; });
+            if (phObj) openLightboxModal(stage, lbItem, phObj);
+          }
+        } else if (action === 'del-photo') {
+          var dpPid = btn.getAttribute('data-photo-id');
+          var dpItem = (state[stage] || []).find(function (p) { return p.id === id; });
+          if (dpItem && Array.isArray(dpItem.photos)) {
+            var target = dpItem.photos.find(function (x) { return x.id === dpPid; });
+            openConfirmModal(
+              'Delete Photo?',
+              'This will permanently remove this photo from ' + dpItem.name + '\'s timeline.',
+              'Delete',
+              function () {
+                dpItem.photos = dpItem.photos.filter(function (x) { return x.id !== dpPid; });
+                if (target && target.photoId) deletePhotoData(target.photoId);
+                saveState();
+                closeModal();
+                renderMain();
+                showToast('Photo deleted');
+              }
+            );
           }
         } else if (action === 'set-preset') {
-          var soilInput = document.getElementById('soilInput');
-          if (soilInput) soilInput.value = btn.getAttribute('data-preset') || '';
+          var sIn = document.getElementById('soilInput');
+          if (sIn) sIn.value = btn.getAttribute('data-preset') || '';
         } else if (action === 'edit-title') {
           openEditTitleModal();
+        } else if (action === 'open-save-modal') {
+          openSaveModal();
+        } else if (action === 'save-html-file') {
+          downloadUpdatedHtmlFile();
         } else if (action === 'open-settings') {
           openSettingsModal();
+        } else if (action === 'confirm-clear-all') {
+          openConfirmModal(
+            'Clear Template / Start Fresh?',
+            'This will permanently remove all plants, logs, and demo entries so you can start with an empty journal.',
+            'Delete',
+            function () {
+              state = normalizeState({ journalName: state.journalName, hasUserSaved: true, savedAt: Date.now() });
+              saveState();
+              closeModal();
+              renderAll();
+              showToast('Started fresh empty journal');
+            }
+          );
+        } else if (action === 'export-backup') {
+          getAllPhotosMap().then(function (photosData) {
+            try {
+              var payload = Object.assign({}, state, { photos: photosData, photosData: photosData });
+              var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              a.download = 'grow-journal-backup.json';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+              showToast('Backup exported');
+            } catch (err) {
+              showToast('Export failed');
+            }
+          });
         } else if (action === 'close-modal') {
           closeModal();
-        } else if (action === 'export-backup') {
-          try {
-            var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = 'grow-journal-backup.json';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('Backup exported');
-          } catch (err) {
-            showToast('Export failed');
-          }
-        } else if (action === 'restore-demo') {
-          state = createDemoData();
-          saveState();
-          closeModal();
-          renderAll();
-          showToast('Demo data restored');
-        } else if (action === 'clear-all') {
-          state = normalizeState({ journalName: state.journalName });
-          saveState();
-          closeModal();
-          renderAll();
-          showToast('All data cleared');
         }
       });
 
@@ -1708,23 +2197,22 @@
       });
 
       // =====================================================================
-      // INITIALIZE STATIC ICONS & RENDER
+      // INITIALIZE
       // =====================================================================
       function init() {
-        var logo = document.getElementById('brandLogo');
-        if (logo) logo.innerHTML = ICONS.leaf;
-        var editIcon = document.getElementById('brandEditIcon');
-        if (editIcon) editIcon.innerHTML = ICONS.pencil;
-        var hPlus = document.getElementById('headerPlusIcon');
-        if (hPlus) hPlus.innerHTML = ICONS.plus;
-        var sBtn = document.getElementById('settingsBtn');
-        if (sBtn) sBtn.innerHTML = ICONS.gear;
-        var fab = document.getElementById('fabBtn');
-        if (fab) fab.innerHTML = ICONS.plusLg;
-        var mClose = document.getElementById('modalCloseBtn');
-        if (mClose) mClose.innerHTML = ICONS.close;
-
-        renderAll();
+        try {
+          var logo = document.getElementById('brandLogo');
+          if (logo) logo.innerHTML = ICONS.leaf;
+          var editIcon = document.getElementById('brandEditIcon');
+          if (editIcon) editIcon.innerHTML = ICONS.pencil;
+          var sBtn = document.getElementById('settingsBtn');
+          if (sBtn) sBtn.innerHTML = ICONS.gear;
+          var fab = document.getElementById('fabBtn');
+          if (fab) fab.innerHTML = ICONS.plusLg;
+          var mClose = document.getElementById('modalCloseBtn');
+          if (mClose) mClose.innerHTML = ICONS.close;
+          renderAll();
+        } catch (err) {}
       }
 
       if (document.readyState === 'loading') {
@@ -1734,7 +2222,16 @@
       }
     })();
   </script>
-<script>
+  <script>
+    try {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    } catch (e) {}
+  </script>
+  <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
